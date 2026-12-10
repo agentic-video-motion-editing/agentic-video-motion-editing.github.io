@@ -242,8 +242,10 @@ main>section{margin-top:var(--section);scroll-margin-top:calc(var(--bar) + 22px)
 @keyframes fade{from{opacity:0}}
 .pipe.paused *,.pipe.paused *::before,.pipe.paused *::after{animation-play-state:paused!important}
 
+.prose{max-width:44em;margin-inline:auto;font-size:17.5px;line-height:1.62;text-align:justify;text-wrap:pretty}
+.prose p+p{margin-top:.9em}
 .center{text-align:center}
-#bibtex h2{margin-bottom:22px}
+#abstract h2,#bibtex h2{margin-bottom:22px}
 .cite{position:relative}
 .cite pre{padding:22px 24px;border-radius:10px;background:var(--wash);font-family:var(--mono);font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
 .copy{position:absolute;top:10px;right:10px;min-height:34px;padding:0 15px;border:1px solid var(--rule);border-radius:100px;background:#fff;font-size:13.5px;font-weight:500;cursor:pointer}
@@ -290,7 +292,7 @@ main>section{margin-top:var(--section);scroll-margin-top:calc(var(--bar) + 22px)
   .code-bar em{display:none}
 }
 @media (max-width:600px){
-  .head p,.desc,.pcard,.tldr,.typed,.pcap p{hyphens:auto}
+  .prose,.head p,.desc,.pcard,.tldr,.typed,.pcap p{hyphens:auto}
   .pcap p{font-size:15.5px}
   .g2,.g3{grid-template-columns:1fr}
   .flow.f3,.flow.f4,.flow.f5{grid-template-columns:minmax(0,1fr)}
@@ -349,6 +351,7 @@ main>section{margin-top:var(--section);scroll-margin-top:calc(var(--bar) + 22px)
 
 <nav class="bar" aria-label="Page sections"><div class="bar-in">
   <a href="#results">Motion Edits</a>
+  <a href="#abstract">Abstract</a>
   <a href="#pipeline">Pipeline</a>
   <a href="#hints">User Hints</a>
   <a href="#physics">Physics</a>
@@ -374,6 +377,15 @@ main>section{margin-top:var(--section);scroll-margin-top:calc(var(--bar) + 22px)
         <li><i class="ring"></i>the same point while hidden</li>
         <li><i class="cross"></i>background point, which records the camera motion</li>
       </ul>
+    </div>
+  </section>
+
+  <section id="abstract">
+    <div class="wrap narrow">
+      <h2 class="center">Abstract</h2>
+      <div class="prose">
+        <p>Many video edits change what happens rather than how things look: a pass should reach another player, or a ball should knock down all ten pins. Such motion edits must change the actions and the events they cause while keeping the rest of the video intact. Yet existing instruction-based editors and video generation models struggle with these tasks. We present an agentic framework for text-driven video motion editing. First, a coding agent measures the motion of the source video as point tracks with vision tools and writes code that turns these source tracks into target tracks for the prompt. We then use a track-conditioned video-to-video model to generate the edited video. The target tracks specify where each tracked point moves, so the model follows the edit instead of inferring it from text. The unchanged tracks preserve the rest of the scene. Finally, a fresh session of the agent reviews the result and, if the user approves, revises the tracks. Experiments on edits to actions, interactions, and physical events show that our method improves edit accuracy and preservation compared with open video editors and commercial video generation&nbsp;models.</p>
+      </div>
     </div>
   </section>
 
