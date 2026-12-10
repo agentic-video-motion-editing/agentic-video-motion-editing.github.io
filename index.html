@@ -37,13 +37,15 @@ h3{font-weight:500;font-size:20px;line-height:1.25;text-wrap:balance}
 .bar a:hover{background:var(--hover)}
 .bar a.on{border-color:var(--on-line);background:var(--on)}
 
-.hero{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;min-height:min(calc(100svh - var(--bar)),1000px);padding:clamp(56px,8vw,104px) 0 clamp(48px,6vw,80px);overflow:hidden;background:#fff;text-align:center}
+.top{display:flex;flex-direction:column;min-height:min(calc(100svh - var(--bar)),1000px)}
+.hero{position:relative;isolation:isolate;display:flex;flex:1 0 auto;flex-direction:column;justify-content:center;padding:clamp(56px,8vw,104px) 0 clamp(48px,6vw,80px);overflow:hidden;background:#fff;text-align:center}
 .hero-film{position:absolute;inset:0;z-index:-2;width:100%;height:100%;max-width:none;object-fit:cover}
 .hero-scrim{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 60% 42% at 50% 50%,rgba(255,255,255,.78),rgba(255,255,255,.55) 55%,rgba(255,255,255,.22))}
-.hero h1,.hero .authors{text-shadow:0 0 16px #fff,0 0 5px rgba(255,255,255,.95)}
-.hero .affils,.hero .tldr{text-shadow:0 0 3px #fff,0 0 10px #fff,0 0 18px #fff,0 0 28px rgba(255,255,255,.9)}
+.hero-card{--pad:clamp(18px,3.2vw,44px);width:fit-content;max-width:100%;margin:0 auto;padding:clamp(20px,2.8vw,36px) var(--pad);border:1px solid rgba(255,255,255,.7);border-radius:24px;background:rgba(226,230,236,.9);box-shadow:0 12px 40px rgba(19,28,43,.14)}
+@supports (backdrop-filter:blur(1px)){.hero-card{background:rgba(226,230,236,.8);backdrop-filter:blur(12px) saturate(1.2)}}
+.hero .wrap{width:min(100% - 2 * var(--gutter),var(--wide))}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;z-index:-1;height:clamp(60px,10vh,120px);background:linear-gradient(rgba(255,255,255,0),#fff)}
-h1{margin:0 auto;font-weight:500;font-size:min(56px,calc((100vw - 2 * var(--gutter)) / 21.5));line-height:1.07;letter-spacing:-.025em;white-space:nowrap}
+h1{margin:0 auto;font-weight:500;font-size:min(56px,calc((100vw - 2 * var(--gutter) - 2 * var(--pad,0px) - 4px) / 21.5));line-height:1.07;letter-spacing:-.025em;white-space:nowrap}
 .authors{max-width:1000px;margin:22px auto 0;font-size:18px;line-height:1.65;text-wrap:balance}
 .authors span{display:inline-block;margin:0 .42em;white-space:nowrap}
 .authors sup,.affils sup{font-size:.64em;line-height:0;color:var(--ink-soft)}
@@ -57,7 +59,7 @@ h1{margin:0 auto;font-weight:500;font-size:min(56px,calc((100vw - 2 * var(--gutt
 .btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 21px 0 17px;border-radius:100px;background:var(--ink);color:#fff;font-size:16.5px;font-weight:500;text-decoration:none;transition:background-color .17s}
 .btn:hover{background:#2c3a52}
 .btn svg{flex:none;width:18px;height:18px}
-.tldr{width:min(100% - 2 * var(--gutter),38.5em);margin:clamp(28px,3.4vw,40px) auto 0;font-size:clamp(17.5px,1.55vw,20px);line-height:1.5;color:var(--ink);text-align:justify;text-align-last:center;text-wrap:pretty}
+.tldr{width:min(100% - 2 * var(--gutter),38.5em);margin:clamp(22px,3vw,34px) auto;font-size:clamp(17.5px,1.55vw,20px);line-height:1.5;color:var(--ink);text-align:justify;text-align-last:center;text-wrap:pretty}
 .tldr strong{font-weight:600;color:var(--ink)}
 .reveal{animation:rise 1s cubic-bezier(.22,.61,.36,1) both;animation-delay:calc(.1s + var(--i,0) * 110ms)}
 @keyframes rise{from{opacity:0;translate:0 10px}}
@@ -314,10 +316,12 @@ main>section{margin-top:var(--section);scroll-margin-top:calc(var(--bar) + 22px)
 </style>
 </head>
 <body>
+<div class="top">
 <header class="hero" id="top">
   <video class="hero-film" muted loop playsinline preload="auto" poster="static/media/hero.jpg" aria-hidden="true" tabindex="-1" disablepictureinpicture><source src="static/media/hero.mp4" type="video/mp4"></video>
   <div class="hero-scrim" aria-hidden="true"></div>
   <div class="wrap">
+    <div class="hero-card reveal" style="--i:0">
     <h1 class="reveal" style="--i:0">Agentic Video Motion Editing with Point Tracks</h1>
     <p class="authors reveal" style="--i:1">
       <span><a href="https://cdfan0627.github.io/">Cheng-De Fan</a><sup>1</sup></span>
@@ -339,9 +343,11 @@ main>section{margin-top:var(--section);scroll-margin-top:calc(var(--bar) + 22px)
       <a class="btn" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>arXiv</a>
       <a class="btn" href="https://github.com/cdfan0627/Agentic-Video-Motion-Editing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Code</a>
     </p>
+    </div>
   </div>
-  <p class="tldr"><strong>TL;DR:</strong> A coding agent writes point tracks for a motion edit, and a track-conditioned video-to-video model carries them out.</p>
 </header>
+<p class="tldr"><strong>TL;DR:</strong> A coding agent writes point tracks for a motion edit, and a track-conditioned video-to-video model carries them out.</p>
+</div>
 
 <nav class="bar" aria-label="Page sections"><div class="bar-in">
   <a href="#abstract">Abstract</a>
