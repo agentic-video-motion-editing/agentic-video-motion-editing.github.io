@@ -351,11 +351,11 @@ main>section{margin-top:var(--section);scroll-margin-top:calc(var(--bar) + 22px)
 
 <nav class="bar" aria-label="Page sections"><div class="bar-in">
   <a href="#results">Motion Edits</a>
-  <a href="#abstract">Abstract</a>
-  <a href="#pipeline">Pipeline</a>
   <a href="#hints">User Hints</a>
   <a href="#physics">Physics</a>
   <a href="#context">In-Context</a>
+  <a href="#abstract">Abstract</a>
+  <a href="#pipeline">Pipeline</a>
   <a href="#comparison">Comparison</a>
   <a href="#ablations">Ablations</a>
   <a href="#bibtex">BibTeX</a>
@@ -377,6 +377,42 @@ main>section{margin-top:var(--section);scroll-margin-top:calc(var(--bar) + 22px)
         <li><i class="ring"></i>the same point while hidden</li>
         <li><i class="cross"></i>background point, which records the camera motion</li>
       </ul>
+    </div>
+  </section>
+
+  <section id="hints">
+    <div class="wrap">
+      <div class="head">
+        <h2>User Hints</h2>
+        <p>A prompt alone cannot say exactly where and when a motion should happen, so the user can also give hints. The agent then writes the rest of the motion around them, including the interactions that follow. Each hint pins one point to chosen positions at a few frames, drawn here as rings labelled with their frame and joined by a dashed line (one color per hint); a ring fills once the video reaches its frame. The target tracks pass within 3&nbsp;px of every hint. The second row shows our full method on the same edit from the prompt alone.<br>Pick an edit below. Click a video to pause or resume.</p>
+      </div>
+      <ul class="thumbs" id="hint-scenes" aria-label="Edits"></ul>
+      <div class="pcard"><strong>Prompt:</strong> <span id="hint-prompt"></span></div>
+      <div class="flow f3 sync" id="hint-grid"></div>
+    </div>
+  </section>
+
+  <section id="physics">
+    <div class="wrap">
+      <div class="head">
+        <h2>Complex Physical Interactions</h2>
+        <p>Collisions among many objects, such as a collapsing tower, are hard to write directly as 2D tracks. For such edits, we can give the agent inverse graphics: it rebuilds the video in 3D, simulates the edit with a physics engine, and projects the same 3D points of both scenes into source and target tracks. The first row shows each stage; the second row shows the 2D tracks that the agent writes without inverse graphics.<br>Click a video to pause or resume.</p>
+      </div>
+      <div class="pills" id="phys-tabs" role="group" aria-label="Agent model"></div>
+      <div class="pcard"><strong>Prompt:</strong> The hand moves down to the lowest layer, grasps the bottom block, and pulls it out to the right. Removing this supporting block destabilizes the tower. The entire remaining tower tips and collapses under gravity, with the wooden blocks falling across the tabletop.</div>
+    </div>
+    <div class="flow f5 sync" id="phys-grid"></div>
+  </section>
+
+  <section id="context">
+    <div class="wrap">
+      <div class="head">
+        <h2>In-Context Motion Examples</h2>
+        <p>Some motions are hard to describe precisely in words, such as a dance style or the way kangaroos fight. The user can then also give a context video that shows such motion in another scene, as an in-context example. The agent decides on its own how to read this motion from the context video, and writes target tracks that follow it on the subjects of the source video. Colors show which actor in the context video each entity follows.<br>Each edit is shown with and without the context video, with the same source video, prompt and agent. Pick an edit below. Click a video to pause or resume.</p>
+      </div>
+      <ul class="thumbs" id="ctx-scenes" aria-label="Edits"></ul>
+      <div class="pcard"><strong>Prompt:</strong> <span id="ctx-prompt"></span></div>
+      <div class="flow f4 sync" id="ctx-grid"></div>
     </div>
   </section>
 
@@ -493,42 +529,6 @@ main>section{margin-top:var(--section);scroll-margin-top:calc(var(--bar) + 22px)
       </div>
     </div>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="bot"><path d="M24 11V5" stroke="#c77d1a" stroke-width="2.5"/><circle cx="24" cy="4.5" r="3" fill="#e0901f"/><rect x="6" y="11" width="36" height="30" rx="9" fill="#f6b73c" stroke="#c77d1a" stroke-width="2"/><rect x="12" y="19" width="24" height="13" rx="6.5" fill="#25324a"/><circle cx="19" cy="25.5" r="3" fill="#7fd3ff"/><circle cx="29" cy="25.5" r="3" fill="#7fd3ff"/></g></defs></svg>
-  </section>
-
-  <section id="hints">
-    <div class="wrap">
-      <div class="head">
-        <h2>User Hints</h2>
-        <p>A prompt alone cannot say exactly where and when a motion should happen, so the user can also give hints. The agent then writes the rest of the motion around them, including the interactions that follow. Each hint pins one point to chosen positions at a few frames, drawn here as rings labelled with their frame and joined by a dashed line (one color per hint); a ring fills once the video reaches its frame. The target tracks pass within 3&nbsp;px of every hint. The second row shows our full method on the same edit from the prompt alone.<br>Pick an edit below. Click a video to pause or resume.</p>
-      </div>
-      <ul class="thumbs" id="hint-scenes" aria-label="Edits"></ul>
-      <div class="pcard"><strong>Prompt:</strong> <span id="hint-prompt"></span></div>
-      <div class="flow f3 sync" id="hint-grid"></div>
-    </div>
-  </section>
-
-  <section id="physics">
-    <div class="wrap">
-      <div class="head">
-        <h2>Complex Physical Interactions</h2>
-        <p>Collisions among many objects, such as a collapsing tower, are hard to write directly as 2D tracks. For such edits, we can give the agent inverse graphics: it rebuilds the video in 3D, simulates the edit with a physics engine, and projects the same 3D points of both scenes into source and target tracks. The first row shows each stage; the second row shows the 2D tracks that the agent writes without inverse graphics.<br>Click a video to pause or resume.</p>
-      </div>
-      <div class="pills" id="phys-tabs" role="group" aria-label="Agent model"></div>
-      <div class="pcard"><strong>Prompt:</strong> The hand moves down to the lowest layer, grasps the bottom block, and pulls it out to the right. Removing this supporting block destabilizes the tower. The entire remaining tower tips and collapses under gravity, with the wooden blocks falling across the tabletop.</div>
-    </div>
-    <div class="flow f5 sync" id="phys-grid"></div>
-  </section>
-
-  <section id="context">
-    <div class="wrap">
-      <div class="head">
-        <h2>In-Context Motion Examples</h2>
-        <p>Some motions are hard to describe precisely in words, such as a dance style or the way kangaroos fight. The user can then also give a context video that shows such motion in another scene, as an in-context example. The agent decides on its own how to read this motion from the context video, and writes target tracks that follow it on the subjects of the source video. Colors show which actor in the context video each entity follows.<br>Each edit is shown with and without the context video, with the same source video, prompt and agent. Pick an edit below. Click a video to pause or resume.</p>
-      </div>
-      <ul class="thumbs" id="ctx-scenes" aria-label="Edits"></ul>
-      <div class="pcard"><strong>Prompt:</strong> <span id="ctx-prompt"></span></div>
-      <div class="flow f4 sync" id="ctx-grid"></div>
-    </div>
   </section>
 
   <section id="comparison">
