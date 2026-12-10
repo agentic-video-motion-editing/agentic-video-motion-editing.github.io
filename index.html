@@ -487,7 +487,7 @@ main>section{margin-top:var(--section);scroll-margin-top:calc(var(--bar) + 22px)
     <div class="wrap">
       <div class="head">
         <h2>User Hints</h2>
-        <p>Besides the prompt, the user can give hints. Each hint pins one point to chosen positions at a few frames, drawn here as rings labelled with their frame and joined by a dashed line (one color per hint); a ring fills once the video reaches its frame. The agent then writes target tracks that pass within 3&nbsp;px of every hint and authors the rest of the motion itself. The second row shows our full method on the same edit from the prompt alone.<br>Pick an edit below. Click a video to pause or resume.</p>
+        <p>Besides the prompt, the user can give hints, and the agent writes the rest of the motion around them, including the interactions that follow. Each hint pins one point to chosen positions at a few frames, drawn here as rings labelled with their frame and joined by a dashed line (one color per hint); a ring fills once the video reaches its frame. The target tracks pass within 3&nbsp;px of every hint. The second row shows our full method on the same edit from the prompt alone.<br>Pick an edit below. Click a video to pause or resume.</p>
       </div>
       <ul class="thumbs" id="hint-scenes" aria-label="Edits"></ul>
       <div class="pcard"><strong>Prompt:</strong> <span id="hint-prompt"></span></div>
