@@ -387,7 +387,7 @@ main>section{margin-top:var(--section);scroll-margin-top:calc(var(--bar) + 22px)
     <div class="wrap">
       <div class="head">
         <h2>User Hints</h2>
-        <p>A prompt alone cannot say exactly where and when a motion should happen, so the user can also give hints. The agent then writes the rest of the motion around them, including the interactions that follow. Each hint pins one point to chosen positions at a few frames, drawn here as rings labelled with their frame and joined by a dashed line (one color per hint); a ring fills once the video reaches its frame. The target tracks pass within 3&nbsp;px of every hint. The second row shows our full method on the same edit from the prompt alone.<br>Pick an edit below. Click a video to pause or resume.</p>
+        <p>A prompt alone cannot say exactly where and when a motion should happen, so the user can also give hints. The agent then writes the rest of the motion around them, including the interactions that follow. Each hint pins one point to chosen positions at a few frames, drawn as rings labelled with their frame and joined by a dashed line; a ring fills once the video reaches its frame. The target tracks pass within 3&nbsp;px of every hint.<br>Pick an edit below. Click a video to pause or resume.</p>
       </div>
       <ul class="thumbs" id="hint-scenes" aria-label="Edits"></ul>
       <div class="pcard"><strong>Prompt:</strong> <span id="hint-prompt"></span></div>
@@ -411,7 +411,7 @@ main>section{margin-top:var(--section);scroll-margin-top:calc(var(--bar) + 22px)
     <div class="wrap">
       <div class="head">
         <h2>Motion Reference</h2>
-        <p>Some motions are hard to describe precisely in words, such as a dance style or the way kangaroos fight. The user can then also give a context video that shows such motion in another scene, as a motion reference. The agent decides on its own how to read this motion from the context video, and writes target tracks that follow it on the subjects of the source video. Colors show which actor in the context video each entity follows.<br>Each edit is shown with and without the context video, with the same source video, prompt and agent. Pick an edit below. Click a video to pause or resume.</p>
+        <p>Some motions are hard to describe precisely in words, such as a dance style or the way kangaroos fight. The user can then also give a context video that shows such motion in another scene, as a motion reference. The agent decides on its own how to read this motion from the context video, and writes target tracks that follow it on the subjects of the source video. Colors show which actor in the context video each entity follows.<br>Pick an edit below. Click a video to pause or resume.</p>
       </div>
       <ul class="thumbs" id="ctx-scenes" aria-label="Edits"></ul>
       <div class="pcard"><strong>Prompt:</strong> <span id="ctx-prompt"></span></div>
